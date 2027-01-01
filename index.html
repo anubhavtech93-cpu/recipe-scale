@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Scale | Kitchen tools</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="scale.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="shell"><p class="eyebrow">KITCHEN TOOLKIT / 01</p><h1>Recipe Scale</h1>
+    <p>Resize a recipe without changing its units.</p></div></header>
+  <main class="shell">
+    <section aria-labelledby="recipe-heading">
+      <div class="section-head"><h2 id="recipe-heading">Your recipe</h2><button type="button" class="secondary" id="sample">Load sample</button></div>
+      <div class="servings">
+        <label>Original servings<input id="original" inputmode="decimal" value="2" maxlength="32"></label>
+        <label>Target servings<input id="target" inputmode="decimal" value="4" maxlength="32"></label>
+      </div>
+      <h3>Ingredients</h3>
+      <p class="hint">Use 1.5, 1/2 or 1 1/2. Leave quantity blank for “to taste”. Put that note in the unit field.</p>
+      <div id="rows"></div>
+      <div class="actions"><button type="button" id="add" class="secondary">+ Add ingredient</button>
+      <button type="button" id="calculate">Scale recipe</button></div>
+      <p id="error" role="alert"></p>
+    </section>
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">Scaled ingredients</h2>
+      <p class="hint">Amounts stay in the units you entered. Check seasoning and cooking times separately.</p>
+      <pre id="result" tabindex="0">Scale your recipe to see the result here.</pre>
+      <div class="actions"><button id="copy" type="button" class="secondary" disabled>Copy result</button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <textarea id="fallback" aria-label="Select result to copy" hidden readonly></textarea>
+    </section>
+    <p class="foot">Runs locally in your browser. Nothing is uploaded or saved.</p>
+  </main>
+</body>
+</html>
